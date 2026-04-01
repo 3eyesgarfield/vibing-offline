@@ -1,0 +1,61 @@
+# Vibing Offline Configuration
+
+# Hotkey to start/stop recording
+hotkey: "ctrl+alt+v"
+
+# Hotkey mode: toggle or hold
+#   toggle - press once to start, press again to stop
+#   hold   - hold to record, release to stop
+hotkey_mode: "toggle"
+
+# ASR settings
+asr:
+  # Available engines:
+  #
+  #   vibevoice               - VibeVoice-ASR (~9B, best quality, needs vibevoice pkg + ~16GB VRAM)
+  #   vibevoice-hf            - VibeVoice-ASR-HF (~8B, native Transformers, easier setup)
+  #
+  #   faster-whisper-large-v3 - Faster-Whisper Large-v3 (~3GB, 4x faster than Whisper)
+  #   faster-whisper-medium   - Faster-Whisper Medium (~1.5GB)
+  #   faster-whisper-small    - Faster-Whisper Small (~460MB, recommended)
+  #   faster-whisper-base     - Faster-Whisper Base (~140MB)
+  #   faster-whisper-tiny     - Faster-Whisper Tiny (~75MB)
+  #
+  #   sensevoice-small        - SenseVoice Small (~450MB, excellent Chinese/Japanese/Korean)
+  #   paraformer-zh           - Paraformer-zh (~350MB, fast Chinese with punctuation)
+  #
+  #   whisper-large-v3        - Whisper Large-v3 (~3GB)
+  #   whisper-medium          - Whisper Medium (~1.5GB)
+  #   whisper-small           - Whisper Small (~460MB)
+  #   whisper-base            - Whisper Base (~140MB)
+  #   whisper-tiny            - Whisper Tiny (~75MB, fastest)
+  #
+  engine: "faster-whisper-small"
+
+  # Device: auto / cuda / cpu
+  #   auto - use GPU if available, otherwise CPU
+  #   cuda - force GPU (fails if no CUDA GPU)
+  #   cpu  - force CPU (slower but always works)
+  device: "auto"
+
+  # Recognition language (auto = auto-detect)
+  # Common: zh, en, ja, ko, fr, de, es, ru, pt, ar, it, th, vi
+  language: "auto"
+
+# Audio settings
+audio:
+  sample_rate: 16000
+  channels: 1
+
+# Translation settings
+translation:
+  enabled: false
+  target_lang: "en"
+  # Backend: "google" or "ollama"
+  backend: "google"
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "qwen2.5:7b"
+
+# Auto-paste transcribed text to active window
+auto_paste: true
